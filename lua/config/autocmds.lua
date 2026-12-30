@@ -33,12 +33,10 @@ autocmd("BufEnter", {
   pattern = "*",
   callback = function()
     -- 自動折り返しを有効にする
-    vim.opt_local.formatoptions = vim.opt_local.formatoptions
-      + "t"    -- textwidthで自動折り返し
-      + "c"    -- コメントも自動折り返し
-      + "q"    -- gqでフォーマット可能
-      + "w"    -- 行末の空白で段落を認識
-      - "l"    -- 長い行でも折り返す
+    -- t: textwidthで自動折り返し / c: コメントも / q: gqでフォーマット / w: 行末の空白で段落を認識
+    vim.opt_local.formatoptions:append("tcqw")
+    -- l を外す: 長い行でも折り返す
+    vim.opt_local.formatoptions:remove("l")
   end,
 })
 
